@@ -6,7 +6,7 @@ interface ILabelProps {
 }
 export default function Label({value, idFor, ...ars}: ILabelProps) {
   return (
-    <label htmlFor={idFor} {...ars}>
+    <label htmlFor={idFor} className="text-nowrap" {...ars}>
       {value}
     </label>
   );

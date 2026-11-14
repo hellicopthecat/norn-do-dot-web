@@ -6,7 +6,7 @@ interface IAppBarItemProps {
   icon: ReactNode;
   badgeTxt: string;
 }
-export default function AppBarItem({href, icon, badgeTxt}: IAppBarItemProps) {
+export default function AppBarLink({href, icon, badgeTxt}: IAppBarItemProps) {
   return (
     <li>
       <Link href={href} className="group flex-center bg-black w-full h-full">
