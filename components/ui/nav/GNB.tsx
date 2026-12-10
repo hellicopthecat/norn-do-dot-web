@@ -52,7 +52,7 @@ export default function GNB() {
         </ul>
       </nav>
       <MiddleDrawer toggle={toggleAddRoutine} setToggle={setAddRoutine}>
-        <AddRoutineForm />
+        <AddRoutineForm closeModal={setAddRoutine} />
       </MiddleDrawer>
     </>
   );
