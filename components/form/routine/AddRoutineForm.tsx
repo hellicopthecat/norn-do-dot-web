@@ -6,6 +6,7 @@ import {ICreateRoutineForm} from "@/types/routine/ICreateRoutineForm";
 import {Dispatch, SetStateAction, useActionState, useState} from "react";
 import SubmitBtn from "../SubmitBtn";
 import TextArea from "@/components/ui/inputs/TextArea";
+import OneDepthSelect from "@/components/ui/inputs/OneDepthSelects";
 
 interface IAddRoutineFormProps {
   closeModal: Dispatch<SetStateAction<boolean>>;
@@ -68,13 +69,10 @@ export default function AddRoutineForm({closeModal}: IAddRoutineFormProps) {
             />
           </InputWrapper>
           <InputWrapper className="flex-2">
-            <Label idFor="routine_title" value="Title" />
-            <TxtInput
-              id="routine_title"
-              name="routine_title"
-              value={init_routine.routine_title}
-              placeholder="루틴 제목을 입력하세요."
-              onChange={(e) => setInputValue("routine_title", e.target.value)}
+            <Label idFor="category" value="카테고리" />
+            <OneDepthSelect
+              id="category"
+              onChnage={(e) => setInputValue("category", e.currentTarget.value)}
             />
           </InputWrapper>
         </div>

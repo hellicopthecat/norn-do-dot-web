@@ -21,8 +21,7 @@ export default function TextArea({
       name={name}
       placeholder={placeholder}
       onChange={onChange}
-    >
-      {value}
-    </textarea>
+      value={value}
+    />
   );
 }
