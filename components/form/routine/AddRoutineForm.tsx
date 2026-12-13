@@ -30,7 +30,7 @@ export default function AddRoutineForm({closeModal}: IAddRoutineFormProps) {
   const submitAddRoutine = async () => {
     const result = await fetch("/api/routine/addRoutine", {
       headers: {
-        "Contents-Type": "application/json",
+        "Content-Type": "application/json",
       },
       method: "POST",
       body: JSON.stringify(init_routine),
