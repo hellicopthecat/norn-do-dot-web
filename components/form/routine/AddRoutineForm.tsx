@@ -86,7 +86,7 @@ export default function AddRoutineForm({closeModal}: IAddRoutineFormProps) {
             onChange={(e) => setInputValue("routine_desc", e.target.value)}
           />
         </InputWrapper>
-        <SubmitBtn save={action} cancel={() => closeModal(false)} />
+        <SubmitBtn cancel={() => closeModal(false)} />
       </fieldset>
     </form>
   );
