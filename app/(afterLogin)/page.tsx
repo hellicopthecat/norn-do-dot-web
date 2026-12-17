@@ -1,4 +1,4 @@
-import HomePage from "@/components/(afterLogin)/HomePage";
+import RoutineList from "@/components/(afterLogin)/mainpage/RoutineList";
 import {IResType} from "@/types/resType";
 import {IGetMyRoutinesType} from "@/types/routine/IGetMyRoutines";
 import {cookies} from "next/headers";
@@ -30,14 +30,7 @@ export default async function Home() {
   const data = await getMyRoutines();
   return (
     <div className="">
-      {data?.data?.map((r) => (
-        <li key={r.id}>
-          <p>{r.routine_title}</p>
-          <p>{r.routine_desc}</p>
-          <p>{r.category}</p>
-        </li>
-      ))}
-      <HomePage />
+      <RoutineList data={data} />
     </div>
   );
 }
