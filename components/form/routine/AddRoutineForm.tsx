@@ -3,13 +3,13 @@ import InputWrapper from "@/components/ui/container/InputWrapper";
 import TxtInput from "@/components/ui/inputs/TxtInput";
 import Label from "@/components/ui/label/Label";
 import {ICreateRoutineForm} from "@/types/routine/ICreateRoutineForm";
-import {Dispatch, SetStateAction, useActionState, useState} from "react";
+import {useActionState, useState} from "react";
 import SubmitBtn from "../SubmitBtn";
 import TextArea from "@/components/ui/inputs/TextArea";
 import OneDepthSelect from "@/components/ui/inputs/OneDepthSelects";
 
 interface IAddRoutineFormProps {
-  closeModal: Dispatch<SetStateAction<boolean>>;
+  closeModal: (bool: boolean) => void;
 }
 
 export default function AddRoutineForm({closeModal}: IAddRoutineFormProps) {

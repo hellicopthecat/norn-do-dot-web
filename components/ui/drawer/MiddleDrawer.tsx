@@ -1,8 +1,8 @@
-import {Dispatch, ReactNode, SetStateAction} from "react";
+import {ReactNode} from "react";
 
 interface IMiddleDrawerProps {
   toggle: boolean;
-  setToggle: Dispatch<SetStateAction<boolean>>;
+  setToggle: (bool: boolean) => void;
   children: ReactNode;
 }
 export default function MiddleDrawer({

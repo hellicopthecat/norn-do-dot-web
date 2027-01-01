@@ -12,11 +12,11 @@ import {useState} from "react";
 import HelpBadge from "../badge/HelpBadge";
 import MiddleDrawer from "../drawer/MiddleDrawer";
 import AddRoutineForm from "@/components/form/routine/AddRoutineForm";
+import {useGnbStates} from "@/stores/nav/gnbStates";
 
 export default function GNB() {
   const path = usePathname();
-
-  const [toggleAddRoutine, setAddRoutine] = useState(false);
+  const {isOpen, toggleOpen} = useGnbStates();
 
   if (path !== "/") {
     return null;
@@ -34,7 +34,7 @@ export default function GNB() {
           <AppBarLink href="/" icon={<IconCalendar />} badgeTxt="달력" />
           <li>
             <button
-              onClick={() => setAddRoutine(true)}
+              onClick={() => toggleOpen(true)}
               className="group flex-center bg-black w-full h-full"
             >
               <div className="bg-black min-w-full z-9 flex-center py-1">
@@ -51,8 +51,8 @@ export default function GNB() {
           <AppBarLink href="/" icon={<IconUser />} badgeTxt="유저" />
         </ul>
       </nav>
-      <MiddleDrawer toggle={toggleAddRoutine} setToggle={setAddRoutine}>
-        <AddRoutineForm closeModal={setAddRoutine} />
+      <MiddleDrawer toggle={isOpen} setToggle={toggleOpen}>
+        <AddRoutineForm closeModal={toggleOpen} />
       </MiddleDrawer>
     </>
   );
