@@ -4,7 +4,7 @@ import GNB from "@/components/ui/nav/GNB";
 export default function OneDepthLayout({children}: LayoutProps<"/">) {
   return (
     <MainWrapper>
-      <section className="h-full p-5 pb-10">{children}</section>
+      <section className="h-full pb-10">{children}</section>
       <GNB />
     </MainWrapper>
   );

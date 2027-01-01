@@ -8,7 +8,6 @@ import {
 } from "@tabler/icons-react";
 import AppBarLink from "../appbar/AppBarLink";
 import {usePathname} from "next/navigation";
-import {useState} from "react";
 import HelpBadge from "../badge/HelpBadge";
 import MiddleDrawer from "../drawer/MiddleDrawer";
 import AddRoutineForm from "@/components/form/routine/AddRoutineForm";

@@ -29,7 +29,7 @@ async function getMyRoutines() {
 export default async function Home() {
   const data = await getMyRoutines();
   return (
-    <div className="">
+    <div className="p-5">
       <RoutineList data={data} />
     </div>
   );

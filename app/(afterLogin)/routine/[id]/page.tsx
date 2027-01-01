@@ -1,3 +1,10 @@
+import AddRoutineDetailLayout from "@/components/(afterLogin)/mainpage/routineDetail/AddRoutineDetailLayout";
+
 export default function RoutineDetailPage() {
-  return <span>hello</span>;
+  return (
+    <>
+      <div className="relative">hello</div>
+      <AddRoutineDetailLayout />
+    </>
+  );
 }
