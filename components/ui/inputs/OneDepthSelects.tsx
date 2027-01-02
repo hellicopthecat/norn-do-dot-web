@@ -1,17 +1,17 @@
-import {ChangeEventHandler} from "react";
+import {SelectHTMLAttributes} from "react";
 
-interface IOneDepthSelects {
+interface IOneDepthSelects extends SelectHTMLAttributes<HTMLSelectElement> {
   id: string;
-  onChnage: ChangeEventHandler<HTMLSelectElement>;
+  name: string;
 }
 
-export default function OneDepthSelect({id, onChnage}: IOneDepthSelects) {
+export default function OneDepthSelect({id, name, ...args}: IOneDepthSelects) {
   return (
     <select
       id={id}
-      name={id}
+      name={name}
       className={`border border-slate-300 px-2 py-1 rounded-lg w-full`}
-      onChange={onChnage}
+      {...args}
     >
       <option value="">카테고리를 선택해주세요.</option>
       <option value="ALL">전체</option>

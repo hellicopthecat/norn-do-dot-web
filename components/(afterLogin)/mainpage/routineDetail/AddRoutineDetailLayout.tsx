@@ -1,16 +1,19 @@
 "use client";
+import AddRoutineDetailForm from "@/components/form/routineDetail/AddRoutineDetailForm";
 import FloatBtn from "@/components/ui/buttons/FloatBtn";
 import MiddleDrawer from "@/components/ui/drawer/MiddleDrawer";
 import {IconPlus} from "@tabler/icons-react";
 import {useState} from "react";
 
-export default function AddRoutineDetailLayout() {
+export default function AddRoutineDetailLayout({
+  routineId,
+}: {
+  routineId: string;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const openAddRoutineForm = () => {
-    setIsOpen((prev) => !prev);
-  };
-
+  const openAddRoutineForm = () => setIsOpen(true);
+  const closeAddRoutineForm = () => setIsOpen(false);
   return (
     <>
       <FloatBtn
@@ -21,8 +24,12 @@ export default function AddRoutineDetailLayout() {
       >
         <IconPlus size={25} color="white" />
       </FloatBtn>
-      <MiddleDrawer toggle={isOpen} setToggle={openAddRoutineForm}>
-        <div>hello</div>
+      <MiddleDrawer toggle={isOpen} setToggle={closeAddRoutineForm}>
+        <AddRoutineDetailForm
+          routineid={routineId}
+          isOpen={isOpen}
+          closeModal={closeAddRoutineForm}
+        />
       </MiddleDrawer>
     </>
   );

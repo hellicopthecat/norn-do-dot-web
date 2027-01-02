@@ -14,7 +14,7 @@ export default function SubmitBtn({cancel}: ISubmitBtnProps) {
       </button>
       <button
         type="button"
-        className="bg-slate-800 p-1 rounded-xl"
+        className="bg-slate-800 p-1 rounded-xl cursor-pointer"
         onClick={cancel}
       >
         <IconX />
